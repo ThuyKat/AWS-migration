@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="slides-format" content="viewport" />
+    <title>Why Customers Migrate to AWS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="migrating-to-aws.slides.css" />
+  </head>
+  <body>
+    <div
+      class="mouse-spotlight"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      "
+    ></div>
+    <div class="deck">
+      <!-- SLIDE 1: THE QUESTION -->
+      <div class="slide slide-1 active" data-slide="1">
+        <div class="gradient-mesh">
+          <div class="blob"></div>
+          <div class="blob"></div>
+          <div class="blob"></div>
+        </div>
+        <canvas class="particle-canvas"></canvas>
+        <div class="content content-centered">
+          <img
+            class="aws-logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg"
+            alt="AWS Logo"
+          />
+          <h1 class="slide-title reveal">
+            What does a user consider<br />when moving to the cloud?
+          </h1>
+          <p class="slide-subtitle reveal">Cloud migration</p>
+          <p class="slide-context reveal">
+            the triggers, the needs, and the concerns.<br />
+          </p>
+          <!-- <div class="badge-row reveal">
+            <span class="badge-lp">Customer Obsession</span>
+            <span class="badge-lp">Dive Deep</span>
+            <span class="badge-lp">Learn &amp; Be Curious</span>
+          </div> -->
+        </div>
+      </div>
+
+      <!-- SLIDE 2: MIGRATION TRIGGERS (APP BUILDER) -->
+      <div class="slide slide-2" data-slide="2">
+        <div class="gradient-mesh">
+          <div class="blob"></div>
+          <div class="blob"></div>
+        </div>
+        <div class="content">
+          <div class="section-tag reveal">App Builder Story</div>
+          <h2 class="slide-heading reveal">
+            From Firebase to AWS — a personal trigger
+          </h2>
+          <!-- <p class="slide-intro reveal">
+            Why app builders outgrow Firebase, and why AWS is the natural next
+            step
+          </p> -->
+          <div class="two-col-grid reveal">
+            <div class="trigger-panel">
+              <div class="trigger-panel-heading">🔥 Firebase limitations</div>
+              <ul class="detail-list">
+                <li>
+                  No server-side compute beyond Cloud Functions — limited
+                  runtime, cold starts
+                </li>
+                <li>Cost unpredictability at scale — charged per read/write</li>
+                <li>
+                  Vendor lock-in — data model tied to Firestore's NoSQL
+                  structure
+                </li>
+                <li>No VPC, no private subnets — limited networking control</li>
+                <li>No support for containerised workloads</li>
+              </ul>
+            </div>
+            <div class="trigger-panel">
+              <div class="trigger-panel-heading">
+                ☁️ Why AWS for this persona
+              </div>
+              <ul class="detail-list">
+                <li>
+                  Free Tier is genuinely generous — Lambda 1M requests/month,
+                  API Gateway 1M calls/month,etc
+                </li>
+                <li>
+                  Amplify targets app builders directly — GitHub connect,
+                  auto-deploy on push, built-in Auth (Cognito), Storage (S3),
+                  Amplify Functions
+                </li>
+                <li>
+                  AWS certifications,AWS Educate and community programs, Largest
+                  ecosystem
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="insight-box mt reveal">
+            💡 <strong class="hl-accent">This is my story.</strong> Hitting
+            Firebase's limits was what pushed me to explore AWS — and ultimately
+            what sparked my interest in cloud infrastructure and support.
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: THE USER MATRIX -->
+      <div class="slide slide-3" data-slide="3">
+        <div class="gradient-mesh">
+          <div class="blob"></div>
+          <div class="blob"></div>
+        </div>
+        <div class="content">
+          <div class="section-tag reveal">User Matrix</div>
+          <h2 class="slide-heading reveal">Who's migrating — and when</h2>
+          <p class="slide-intro reveal">different needs and focus</p>
+          <div class="reveal">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>App Builder / Learner</th>
+                  <th>Startup</th>
+                  <th>Mid-size Company</th>
+                  <th>Enterprise</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="row-label">Example</td>
+                  <td>Solo dev, student</td>
+                  <td>2–10 person team, pre-scale</td>
+                  <td>50–500 employees</td>
+                  <td>Bank, insurer, government</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Migration trigger</td>
+                  <td>Firebase / Firestore limits hit</td>
+                  <td>Outgrew Heroku / Vercel, need SLAs</td>
+                  <td>Compliance requirement or scaling pain</td>
+                  <td>Regulatory mandate, data sovereignty</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Primary need</td>
+                  <td>Build &amp; deploy fast, low cost</td>
+                  <td>Scalability without re-architecting</td>
+                  <td>Reliability, no infra overhead</td>
+                  <td>Compliance, full control</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Pricing focus</td>
+                  <td>Free tier, pay-per-use</td>
+                  <td>Reserved instances, cost alerts</td>
+                  <td>Savings Plans, Trusted Advisor</td>
+                  <td>Enterprise Support plan, custom pricing</td>
+                </tr>
+                <tr>
+                  <td class="row-label">Key services</td>
+                  <td>Lambda, Fargate, Amplify, S3</td>
+                  <td>Lambda, Fargate, RDS, S3, CloudFront</td>
+                  <td>EC2, ECS, RDS, ALB, CloudWatch</td>
+                  <td>
+                    All services + Direct Connect, Control Tower, GuardDuty
+                  </td>
+                </tr>
+                <tr>
+                  <td class="row-label">Support need</td>
+                  <td>Community, docs, forums</td>
+                  <td>Developer Support plan</td>
+                  <td>Business Support plan</td>
+                  <td>Enterprise Support + TAM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: COMMON CONCERNS -->
+      <div class="slide slide-4" data-slide="4">
+        <div class="gradient-mesh">
+          <div class="blob"></div>
+          <div class="blob"></div>
+          <div class="blob"></div>
+        </div>
+        <div class="content">
+          <div class="section-tag reveal">Customer Concerns</div>
+          <h2 class="slide-heading reveal">What keeps a user up at night</h2>
+          <p class="slide-intro reveal">
+            The top three questions migrating user asks — and how AWS answers
+            them
+          </p>
+          <div class="three-col-grid reveal">
+            <div class="concern-block">
+              <div class="concern-icon">🔒</div>
+              <div class="concern-title">Security</div>
+              <div class="concern-worry">
+                "What if I lose control of our data?"
+              </div>
+              <ul class="concern-list">
+                <li>
+                  <strong class="hl">143+ certifications</strong> — SOC 1/2/3
+                  (customer data), ISO 27001, PCI-DSS (card-transaction),
+                  HIPAA(healthcare data).
+                  <!-- Customers inherit these. Audited by
+                  3rd party -->
+                </li>
+                <li>
+                  <strong class="hl">Shared Responsibility Model</strong>
+                  — AWS secures the cloud; customers secure what's in it
+                </li>
+                <li>
+                  DDoS →
+                  <strong class="hl"
+                    >AWS Shield
+                    <!-- , with free tier, auto config -->
+                  </strong>
+                </li>
+                <li>
+                  Web attacks →
+                  <strong class="hl"
+                    >AWS WAF,
+                    <!-- maintained by AWS, block SQL injection -->
+                  </strong>
+                </li>
+                <li>
+                  Access control →
+                  <strong class="hl">IAM + MFA</strong>
+                </li>
+                <li>
+                  Private DB
+                  <!-- VPCs mean your database never touches the public
+                  internet -->
+                </li>
+              </ul>
+            </div>
+
+            <div class="concern-block">
+              <div class="concern-icon">💰</div>
+              <div class="concern-title">Cost</div>
+              <div class="concern-worry">
+                "The bill will spiral out of control."
+              </div>
+              <ul class="concern-list">
+                <li>
+                  <strong class="hl">Cost Explorer</strong> — visualise and
+                  forecast spend
+                </li>
+                <li>
+                  <strong class="hl">AWS Budgets</strong> — set alerts before
+                  you overspend
+                </li>
+                <li>
+                  <strong class="hl">Trusted Advisor</strong> — flags idle
+                  resources and savings opportunities
+                </li>
+                <li>
+                  On-demand → Savings Plans → Reserved Instances: the more you
+                  commit, the cheaper it gets
+                </li>
+                <li>
+                  Support engineers help customers right-size — directly tied to
+                  this role
+                </li>
+              </ul>
+            </div>
+
+            <div class="concern-block">
+              <div class="concern-icon">⚙️</div>
+              <div class="concern-title">Ease of Use</div>
+              <div class="concern-worry">
+                "It's too complex — I'll misconfigure something."
+              </div>
+              <ul class="concern-list">
+                <li>
+                  Default VPCs and
+                  <strong class="hl">VPC Lattice</strong> lower the networking
+                  barrier
+                </li>
+                <li>
+                  <strong class="hl">CloudWatch</strong> — centralised metrics,
+                  logs, alarms across regions
+                </li>
+                <li>
+                  <strong class="hl">Health Dashboard</strong> — real-time
+                  visibility into events affecting your account
+                </li>
+                <li>
+                  <strong class="hl">CloudTrail</strong> — full audit log of
+                  every API call
+                </li>
+                <li>
+                  <strong class="hl">Config</strong> — continuous compliance
+                  monitoring against your own rules
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: THE SUPPORT ROLE -->
+      <div class="slide slide-5" data-slide="5">
+        <div class="gradient-mesh">
+          <div class="blob"></div>
+          <div class="blob"></div>
+          <div class="blob"></div>
+        </div>
+        <canvas class="particle-canvas-ambient"></canvas>
+        <div class="content content-centered">
+          <div class="section-tag reveal">Why This Matters</div>
+          <h2 class="slide-heading-sm reveal">
+            My understanding of the Cloud Mission
+          </h2>
+          <blockquote class="closing-quote reveal">
+            "A support engineer sits at the intersection of all of these
+            concerns, and provide solutions using AWS"
+          </blockquote>
+
+          <div class="closing-stats reveal">
+            <div class="stat-box">
+              <span class="stat-num glow-pulse">4</span>
+              <span class="stat-lbl">Customer Personas</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num glow-pulse">3</span>
+              <span class="stat-lbl">Core Concerns</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num glow-pulse">200+</span>
+              <span class="stat-lbl">AWS Services to Support</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num glow-pulse">1</span>
+              <span class="stat-lbl">Goal: Customer Success</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav-controls">
+      <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+      <div class="slide-dots" id="dots"></div>
+      <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+      <span class="slide-counter" id="counter">1 / 5</span>
+    </div>
+
+    <script src="migrating-to-aws.slides.js"></script>
+  </body>
+</html>
